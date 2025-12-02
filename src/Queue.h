@@ -57,7 +57,16 @@ public:
     }
 
 
-    
+    void traversing_queue(){
+        LLNode* temp = front;
+        cout<<"Waiting Transactions\n"<<endl;
+
+        while(temp!=NULL){
+            cout<<temp->q->type<<"| Account ID: "<<temp->q->accountNumber<<" | Amount: "<<temp->q->amount<<endl;
+            temp = temp->next;
+        }
+        cout<<endl;
+    }
     QueueNode* dequeue() {
         if (is_queue_empty()) {
             return NULL; 

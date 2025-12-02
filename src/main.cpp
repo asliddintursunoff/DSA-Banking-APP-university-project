@@ -29,6 +29,7 @@ class BankControllerApp{
             cout<<"For controlling Account ENTER account NUMBER: ";
             cin>>acc;
             cout<<endl;
+            //calling search
             BSTNode*temp = search(root,acc);
             if(temp!=NULL ){
               
@@ -110,6 +111,26 @@ class BankControllerApp{
         }
 
 
+        void show_all_exist_waiting_transactions(){
+            queue->traversing_queue();
+        }
+
+        void show_peek_queue_info(){
+            QueueNode* q = queue->peek();
+            cout<<endl;
+            cout<<q->type<<"| Account ID: "<<q->accountNumber<<" | Amount: "<<q->amount<<endl;
+        }
+
+        void delete_peek_element_without_applying_transaction(){
+            QueueNode* t = queue->dequeue();
+            if (t == nullptr) {
+                cout << "Queue is empty. No transactions to apply.\n\n";
+                cout<<endl;
+                return;
+            }
+            cout<<"Deleted successfully!"<<endl;
+
+        }
         // Apply the first transaction in queue with detailed log
         void pop_and_apply_queue_transaction() {
             QueueNode* t = queue->dequeue();
@@ -235,14 +256,18 @@ class BankControllerApp{
 
                 case 3: {
                     int tq;
+
                     while (true) {
-                        cout << "\n╔════════════════════════════╗\n";
-                        cout << "║   DAILY TRANSACTIONS MENU  ║\n";
-                        cout << "╠════════════════════════════╣\n";
-                        cout << "║ 1. Add Pending Transaction ║\n";
-                        cout << "║ 2. Apply Next Transaction  ║\n";
-                        cout << "║ 3. Back to Main Menu       ║\n";
-                        cout << "╚════════════════════════════╝\n";
+                        cout << "\n\n════════════════════════════════════\n";
+                        cout << "      DAILY TRANSACTIONS QUEUE      \n";
+                        cout << "════════════════════════════════════\n";
+
+                        // Show all waiting transactions every time you enter menu
+                        show_all_exist_waiting_transactions();
+
+                        cout << "1. Add Pending Transaction\n";
+                        cout << "2. Apply/Delete Next Transaction\n";
+                        cout << "3. Back to Main Menu\n";
                         cout << "Enter choice: ";
                         cin >> tq;
 
@@ -250,17 +275,60 @@ class BankControllerApp{
                             adding_queue_transaction();
                         }
                         else if (tq == 2) {
-                            pop_and_apply_queue_transaction();
+
+                            // Sub-menu for APPLY / DELETE loop
+                            while (true) {
+                                QueueNode* peekNode = queue->peek();
+
+                                if (peekNode == nullptr) {
+                                    cout << "\nQueue is empty. Nothing to apply or delete.\n";
+                                    break; // Return to "Daily Transactions Queue"
+                                }
+
+                                cout << "\n════════════════════════════════════\n";
+                                cout << "           NEXT TRANSACTION         \n";
+                                cout << "════════════════════════════════════\n";
+
+                                cout << "Type        : " << peekNode->type << endl;
+                                cout << "Account ID  : " << peekNode->accountNumber << endl;
+                                cout << "Amount      : " << peekNode->amount << endl;
+
+                                cout << "\nWhat do you want to do?\n";
+                                cout << "1. Apply Transaction\n";
+                                cout << "2. Delete Transaction\n";
+                                cout << "3. Back\n";
+                                cout << "Enter choice: ";
+                                int op;
+                                cin >> op;
+
+                                if (op == 1) {
+                                    pop_and_apply_queue_transaction();
+                                }
+                                else if (op == 2) {
+                                    delete_peek_element_without_applying_transaction();
+                                }
+                                else if (op == 3) {
+                                    break;
+                                }
+                                else {
+                                    cout << "Invalid input!\n";
+                                }
+
+                                // After apply/delete, it automatically loops again
+                                // showing the NEW peek transaction
+                            }
                         }
                         else if (tq == 3) {
-                            break;
+                            break; // back to main menu
                         }
                         else {
                             cout << "Invalid choice!\n";
                         }
                     }
+
                     break;
                 }
+
 
                 case 4:
                     cout << "Exiting program... Goodbye!\n";
