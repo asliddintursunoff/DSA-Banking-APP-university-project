@@ -38,7 +38,10 @@ private:
     LLNode* rear;
 
 public:
-    TransactionQueue() : front(NULL), rear(NULL) {}
+    TransactionQueue(){
+        front = NULL;
+        rear = NULL;
+    }
 
     bool is_queue_empty(){
         return front == NULL;

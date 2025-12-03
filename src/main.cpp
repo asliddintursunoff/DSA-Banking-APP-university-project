@@ -23,7 +23,7 @@ class BankControllerApp{
             InOderTraversal(root);
         }
 
-        BSTNode* search_account(bool  only_search = false){
+        BSTNode* search_account(){
             int acc;
             cout<<endl;
             cout<<"For controlling Account ENTER account NUMBER: ";
@@ -208,7 +208,7 @@ class BankControllerApp{
 
                 case 2: {
                     list_all_users();
-                    BSTNode* user = search_account(true);
+                    BSTNode* user = search_account();
 
                     if (user != NULL) {
                         int sub;
